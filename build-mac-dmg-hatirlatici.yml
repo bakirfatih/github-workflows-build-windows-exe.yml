@@ -1,0 +1,35 @@
+name: Build macOS DMG (Hatirlatici)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - "**"
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build DMG
+        run: npm run dist:hatirlatici
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Hatirlatici-macOS
+          path: |
+            dist/*.dmg
+            dist/*.zip
+            dist/*.blockmap
